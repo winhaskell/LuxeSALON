@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE SALON | 奢美造型与头皮美学空间</title>
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F2ECE4;
+      --bg-dark: #1F1D1B;
+      --text-main: #2B2825;
+      --text-muted: #756E66;
+      --accent: #B89768;
+      --accent-hover: #9C7D50;
+      --border-color: #E5DDD3;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1140px; margin: 0 auto; }
+    .section { padding: 88px 0; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-subtitle {
+      display: inline-block; font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 600;
+    }
+    .section-title { font-size: 32px; font-weight: 500; letter-spacing: 1px; }
+    .btn {
+      display: inline-block; padding: 14px 34px; background-color: var(--accent);
+      color: #fff; font-size: 15px; letter-spacing: 1px; border-radius: 50px;
+      border: none; cursor: pointer; transition: var(--transition); text-align: center;
+    }
+    .btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+    header {
+      position: fixed; top: 0; width: 100%; background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); z-index: 1000;
+    }
+    .nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+    .logo { font-size: 22px; font-weight: 600; letter-spacing: 3px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 34px; align-items: center; }
+    .nav-links a { font-size: 15px; transition: var(--transition); }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 8px 22px; border: 1px solid var(--accent); border-radius: 50px;
+      color: var(--accent) !important; font-size: 14px;
+    }
+    .nav-cta:hover { background: var(--accent); color: #fff !important; }
+    .menu-toggle { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--text-main); }
+    .hero {
+      padding: 165px 0 105px;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      text-align: center;
+    }
+    .hero-tag { font-size: 13px; letter-spacing: 4px; color: var(--accent); margin-bottom: 16px; display: block; }
+    .hero h1 { font-size: 44px; font-weight: 400; line-height: 1.3; margin-bottom: 20px; letter-spacing: 2px; }
+    .hero p { max-width: 600px; margin: 0 auto 36px; color: var(--text-muted); font-size: 16px; }
+    .hero-features {
+      display: flex; justify-content: center; gap: 36px; margin-top: 56px;
+      padding-top: 30px; border-top: 1px solid var(--border-color);
+      color: var(--text-muted); font-size: 14px; flex-wrap: wrap;
+    }
+    .price-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 24px; border: 1px solid var(--border-color); background: transparent;
+      border-radius: 50px; font-size: 14px; color: var(--text-muted); cursor: pointer; transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+    .price-card {
+      background: #fff; padding: 28px 30px; border-radius: var(--radius);
+      border: 1px solid var(--border-color); transition: var(--transition);
+    }
+    .price-card:hover { border-color: var(--accent); box-shadow: 0 12px 28px rgba(43, 40, 37, 0.05); }
+    .price-card.hidden { display: none; }
+    .price-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 10px; border-bottom: 1px dashed var(--border-color); padding-bottom: 10px;
+    }
+    .price-name { font-size: 18px; font-weight: 500; }
+    .price-amount { font-size: 20px; font-weight: 600; color: var(--accent); }
+    .price-desc { font-size: 14px; color: var(--text-muted); }
+    .stylists-section { background-color: var(--bg-secondary); }
+    .stylists-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .stylist-card {
+      background: var(--bg-primary); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border-color); transition: var(--transition); display: flex; flex-direction: column;
+    }
+    .stylist-card:hover { transform: translateY(-6px); }
+    .stylist-avatar {
+      width: 100%; height: 240px; background: linear-gradient(145deg, #2D2926 0%, #463F3A 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #E8DFD3;
+    }
+    .avatar-monogram {
+      width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      letter-spacing: 2px; color: var(--accent); margin-bottom: 12px; background: rgba(184, 151, 104, 0.08);
+    }
+    .avatar-exp { font-size: 12px; letter-spacing: 2px; color: #B5ACA2; }
+    .stylist-info { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .stylist-role { font-size: 12px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+    .stylist-name { font-size: 22px; margin: 4px 0 12px; font-weight: 500; }
+    .stylist-bio { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; flex: 1; }
+    .stylist-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .stylist-tags span { font-size: 12px; background: var(--bg-secondary); padding: 4px 12px; border-radius: 20px; }
+    .book-stylist-btn {
+      width: 100%; padding: 11px; border: 1px solid var(--text-main); background: transparent;
+      border-radius: 8px; cursor: pointer; font-size: 14px; transition: var(--transition);
+    }
+    .book-stylist-btn:hover { background: var(--text-main); color: #fff; }
+    .booking-wrapper {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; background: #fff;
+      padding: 48px; border-radius: var(--radius); border: 1px solid var(--border-color);
+    }
+    .booking-info h3 { font-size: 26px; font-weight: 500; margin-bottom: 14px; }
+    .booking-info p { color: var(--text-muted); font-size: 15px; margin-bottom: 28px; }
+    .info-item { margin-bottom: 18px; }
+    .info-item strong { display: block; font-size: 13px; color: var(--accent); margin-bottom: 3px; }
+    .info-item span { font-size: 15px; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 13px; margin-bottom: 6px; color: var(--text-muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 8px;
+      font-size: 14px; font-family: inherit; background: var(--bg-primary); color: var(--text-main);
+      outline: none; transition: var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: #fff; }
+    .ticket-box {
+      grid-column: 1 / -1; background: var(--bg-secondary); border: 1px solid var(--accent);
+      border-radius: 10px; padding: 22px; display: none;
+    }
+    .ticket-box.show { display: block; }
+    .ticket-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .ticket-content {
+      font-size: 14px; color: var(--text-muted); background: #fff; padding: 14px;
+      border-radius: 8px; margin-bottom: 14px; white-space: pre-line; border: 1px dashed var(--border-color);
+    }
+    .ticket-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-outline {
+      padding: 10px 20px; border: 1px solid var(--text-main); background: #fff;
+      color: var(--text-main); border-radius: 50px; font-size: 14px; cursor: pointer; transition: var(--transition);
+    }
+    .btn-outline:hover { background: var(--text-main); color: #fff; }
+    footer { background: var(--bg-dark); color: #A8A096; padding: 48px 0 28px; text-align: center; font-size: 14px; }
+    .footer-logo { color: #fff; font-size: 20px; letter-spacing: 3px; margin-bottom: 10px; }
+    .footer-copy { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; }
+    @media (max-width: 860px) {
+      .booking-wrapper { grid-template-columns: 1fr; padding: 30px 22px; }
+      .hero h1 { font-size: 32px; }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 74px; left: 0; width: 100%;
+        background: var(--bg-primary); flex-direction: column; padding: 22px 0;
+        border-bottom: 1px solid var(--border-color); gap: 18px;
+      }
+      .nav-links.active { display: flex; }
+      .booking-form { grid-template-columns: 1fr; }
+      .hero-features { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">LUXE<span>.</span>SALON</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">服务价目</a>
+        <a href="#stylists">主理团队</a>
+        <a href="#booking" class="nav-cta">在线预约</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">BESPOKE HAIR &amp; SCALP SPA</span>
+      <h1>重塑轮廓，唤醒发丝自然质感</h1>
+      <p>摒弃流水线式造型，结合面部骨骼美学与头皮健康管理，为您定制专属的高级松弛感发型方案。</p>
+      <a href="#booking" class="btn">立即预约美学设计</a>
+      <div class="hero-features">
+        <span>✦ 国际一线沙龙护理产品</span>
+        <span>✦ 预约制私密空间 · 零推销承诺</span>
+        <span>✦ 7天内免费微调售后保障</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">SERVICE MENU</span>
+        <h2 class="section-title">透明服务价目表</h2>
+      </div>
+      <div class="price-tabs">
+        <button class="tab-btn active" data-filter="all">全部项目</button>
+        <button class="tab-btn" data-filter="cut">精剪造型</button>
+        <button class="tab-btn" data-filter="color">质感烫染</button>
+        <button class="tab-btn" data-filter="spa">头皮护理</button>
+      </div>
+      <div class="price-grid">
+        <div class="price-card" data-category="cut">
+          <div class="price-top">
+            <span class="price-name">首席设计师精剪</span>
+            <span class="price-amount">¥168</span>
+          </div>
+          <p class="price-desc">含头皮检测、舒缓洗发、骨骼轮廓定制剪裁及日常吹风打理教学（约60分钟）。</p>
+        </div>
+        <div class="price-card" data-category="cut">
+          <div class="price-top">
+            <span class="price-name">艺术总监高定剪裁</span>
+            <span class="price-amount">¥268</span>
+          </div>
+          <p class="price-desc">10年以上资深总监主理，针对发质流向与五官比例进行精细化层次调整。</p>
+        </div>
+        <div class="price-card" data-category="color">
+          <div class="price-top">
+            <span class="price-name">日系低敏植物染发</span>
+            <span class="price-amount">¥498 起</span>
+          </div>
+          <p class="price-desc">采用低氨温和配方染膏，含染前头皮隔离精华与染后锁色修护护理。</p>
+        </div>
+        <div class="price-card" data-category="color">
+          <div class="price-top">
+            <span class="price-name">法式慵懒气垫烫 / 纹理烫</span>
+            <span class="price-amount">¥580 起</span>
+          </div>
+          <p class="price-desc">改善扁塌发根，打造自然吹干即可成型的空气感蓬松卷度，含精剪造型。</p>
+        </div>
+        <div class="price-card" data-category="spa">
+          <div class="price-top">
+            <span class="price-name">鱼子酱深层发膜修护</span>
+            <span class="price-amount">¥398</span>
+          </div>
+          <p class="price-desc">针对烫染受损、干枯毛躁发质，补充流失角蛋白，恢复丝缎般垂顺光泽。</p>
+        </div>
+        <div class="price-card" data-category="spa">
+          <div class="price-top">
+            <span class="price-name">草本精油头皮水氧 SPA</span>
+            <span class="price-amount">¥298</span>
+          </div>
+          <p class="price-desc">深层清洁毛囊油脂与角质，配合肩颈经络按摩，舒缓压力性头皮紧绷。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stylists" class="section stylists-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">OUR TEAM</span>
+        <h2 class="section-title">主理发型师团队</h2>
+      </div>
+      <div class="stylists-grid">
+        <div class="stylist-card">
+          <div class="stylist-avatar">
+            <div class="avatar-monogram">LIN</div>
+            <span class="avatar-exp">12 YEARS EXPERIENCE</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Creative Director · 艺术总监</span>
+            <h3 class="stylist-name">林默 Lin</h3>
+            <p class="stylist-bio">从业12年，擅长根据头骨与脸型比例设计减龄短发与法式刘海，注重剪裁后的自然空气感。</p>
+            <div class="stylist-tags">
+              <span>显脸小短发</span>
+              <span>法式慵懒卷</span>
+              <span>发际线修饰</span>
+            </div>
+            <button class="book-stylist-btn" data-stylist="林默 Lin（艺术总监）">预约林默老师</button>
+          </div>
+        </div>
+        <div class="stylist-card">
+          <div class="stylist-avatar">
+            <div class="avatar-monogram">ZOE</div>
+            <span class="avatar-exp">9 YEARS EXPERIENCE</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Color Specialist · 色彩主理人</span>
+            <h3 class="stylist-name">苏禾 Zoe</h3>
+            <p class="stylist-bio">资深高定色彩师，擅长冷调茶棕、原生感挑染与褪色过渡调色，无需频繁补染依然高级耐看。</p>
+            <div class="stylist-tags">
+              <span>冷茶色系</span>
+              <span>手刷渐变挑染</span>
+              <span>黄皮显白定制</span>
+            </div>
+            <button class="book-stylist-btn" data-stylist="苏禾 Zoe（色彩主理人）">预约苏禾老师</button>
+          </div>
+        </div>
+        <div class="stylist-card">
+          <div class="stylist-avatar">
+            <div class="avatar-monogram">EVAN</div>
+            <span class="avatar-exp">8 YEARS EXPERIENCE</span>
+          </div>
+          <div class="stylist-info">
+            <span class="stylist-role">Senior Stylist · 首席设计师</span>
+            <h3 class="stylist-name">陈屿 Evan</h3>
+            <p class="stylist-bio">专注男士复古油头、韩系微分碎盖及细软发质纹理烫，注重日常吹风的易打理性。</p>
+            <div class="stylist-tags">
+              <span>男士精剪</span>
+              <span>微分碎盖</span>
+              <span>头皮抗衰护理</span>
+            </div>
+            <button class="book-stylist-btn" data-stylist="陈屿 Evan（首席设计师）">预约陈屿老师</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">RESERVATION</span>
+        <h2 class="section-title">在线预约服务</h2>
+      </div>
+      <div class="booking-wrapper">
+        <div class="booking-info">
+          <h3>开启您的专属美学时光</h3>
+          <p>填写右侧信息即可生成专属预约凭证，支持一键复制发送给客服微信或直接拨打门店电话锁定席位。</p>
+          <div class="info-item">
+            <strong>营业时间</strong>
+            <span>周二至周日 10:00 - 21:00（周一店休）</span>
+          </div>
+          <div class="info-item">
+            <strong>门店地址</strong>
+            <span>市中心商业街 88 号美学中心 2F</span>
+          </div>
+          <div class="info-item">
+            <strong>预约专线 / 微信同号</strong>
+            <span>138-0000-8888</span>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-group">
+            <label for="name">您的称呼 *</label>
+            <input type="text" id="name" placeholder="例如：林小姐 / 陈先生" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">联系电话 *</label>
+            <input type="tel" id="phone" placeholder="用于接收确认通知" required />
+          </div>
+          <div class="form-group">
+            <label for="service">预约项目 *</label>
+            <select id="service" required>
+              <option value="">请选择服务项目</option>
+              <option value="首席设计师精剪 (¥168)">首席设计师精剪 (¥168)</option>
+              <option value="艺术总监高定剪裁 (¥268)">艺术总监高定剪裁 (¥268)</option>
+              <option value="日系低敏植物染发 (¥498起)">日系低敏植物染发 (¥498起)</option>
+              <option value="法式慵懒气垫烫/纹理烫 (¥580起)">法式慵懒气垫烫/纹理烫 (¥580起)</option>
+              <option value="鱼子酱深层发膜修护 (¥398)">鱼子酱深层发膜修护 (¥398)</option>
+              <option value="草本精油头皮水氧SPA (¥298)">草本精油头皮水氧SPA (¥298)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stylist">指定发型师</label>
+            <select id="stylist">
+              <option value="到店推荐安排">到店推荐安排</option>
+              <option value="林默 Lin（艺术总监）">林默 Lin（艺术总监）</option>
+              <option value="苏禾 Zoe（色彩主理人）">苏禾 Zoe（色彩主理人）</option>
+              <option value="陈屿 Evan（首席设计师）">陈屿 Evan（首席设计师）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">期望日期 *</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="time">期望时段 *</label>
+            <select id="time" required>
+              <option value="上午 10:00 - 12:00">上午 10:00 - 12:00</option>
+              <option value="下午 13:00 - 15:00">下午 13:00 - 15:00</option>
+              <option value="下午 15:00 - 18:00">下午 15:00 - 18:00</option>
+              <option value="晚间 18:00 - 20:00">晚间 18:00 - 20:00</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="notes">备注需求（选填）</label>
+            <textarea id="notes" rows="2" placeholder="例如：近期漂过头发、发量较多、希望剪短等..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn">生成专属预约单</button>
+          </div>
+          <div class="ticket-box" id="ticketBox">
+            <div class="ticket-title">
+              <span>✓ 预约信息已生成</span>
+              <span id="ticketId" style="color: var(--accent); font-size: 13px;"></span>
+            </div>
+            <div class="ticket-content" id="ticketContent"></div>
+            <div class="ticket-actions">
+              <button type="button" class="btn" id="copyBtn" style="padding: 10px 22px; font-size: 14px;">复制预约单（发微信）</button>
+              <a href="tel:13800008888" class="btn-outline">一键拨打门店电话</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo">LUXE.SALON</div>
+      <p>专注于头皮健康与面部骨骼轮廓美学的高定沙龙</p>
+      <div class="footer-copy">© 2026 LUXE SALON. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () {
+      navLinks.classList.toggle('active');
+    });
+    var links = navLinks.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () {
+        navLinks.classList.remove('active');
+      });
+    }
+
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var priceCards = document.querySelectorAll('.price-card');
+    for (var j = 0; j < tabBtns.length; j++) {
+      tabBtns[j].addEventListener('click', function () {
+        for (var k = 0; k < tabBtns.length; k++) {
+          tabBtns[k].classList.remove('active');
+        }
+        this.classList.add('active');
+        var filter = this.getAttribute('data-filter');
+        for (var m = 0; m < priceCards.length; m++) {
+          var match = (filter === 'all' || priceCards[m].getAttribute('data-category') === filter);
+          priceCards[m].style.display = match ? 'block' : 'none';
+        }
+      });
+    }
+
+    var stylistSelect = document.getElementById('stylist');
+    var bookBtns = document.querySelectorAll('.book-stylist-btn');
+    for (var n = 0; n < bookBtns.length; n++) {
+      bookBtns[n].addEventListener('click', function () {
+        stylistSelect.value = this.getAttribute('data-stylist');
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    var dateInput = document.getElementById('date');
+    var today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+    dateInput.value = today;
+
+    var form = document.getElementById('bookingForm');
+    var ticketBox = document.getElementById('ticketBox');
+    var ticketContent = document.getElementById('ticketContent');
+    var ticketId = document.getElementById('ticketId');
+    var copyBtn = document.getElementById('copyBtn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var randomNo = 'NO.' + Math.floor(100000 + Math.random() * 900000);
+      var notesVal = document.getElementById('notes').value || '无';
+      var summary =
+        '【LUXE SALON 预约申请】\n' +
+        '预约单号：' + randomNo + '\n' +
+        '顾客称呼：' + document.getElementById('name').value + '\n' +
+        '联系电话：' + document.getElementById('phone').value + '\n' +
+        '预约项目：' + document.getElementById('service').value + '\n' +
+        '指定老师：' + document.getElementById('stylist').value + '\n' +
+        '到店时间：' + document.getElementById('date').value + ' ' + document.getElementById('time').value + '\n' +
+        '备注说明：' + notesVal;
+
+      ticketId.textContent = randomNo;
+      ticketContent.textContent = summary;
+      ticketBox.classList.add('show');
+      copyBtn.textContent = '复制预约单（发微信）';
+    });
+
+    copyBtn.addEventListener('click', function () {
+      var text = ticketContent.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = '✓ 已复制！请粘贴发送给店员';
+        });
+      } else {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        copyBtn.textContent = '✓ 已复制！请粘贴发送给店员';
+      }
+    });
+  </script>
+</body>
+</html>
